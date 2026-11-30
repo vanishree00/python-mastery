@@ -165,7 +165,21 @@ dll.display()
 dll.print_forward()
 dll.print_backward()
 
-
+#Basic operations of deque using circular array
+max= 5
+queue=[]
+front = -1
+rear = -1
+def insert_front(item):
+   global front, rear
+   if (rear + 1) % max == front:
+      print("OverFlow!!")
+   elif front==-1:
+      front=rear=0
+      queue[front]=item
+   else:
+      front=(front - 1 + max) %max
+      queue[front]=item     
             
 
 
