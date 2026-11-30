@@ -202,7 +202,31 @@ def delete_front():
          front=rear=-1
       else:
          front=(front+1)%max
-      print("Deleted item: ", item)         
+      print("Deleted item: ", item)      
+
+def delete_rear():
+   global front, rear 
+   if front==-1:
+      print("UnderFlow!!")
+   else:
+      item=queue[rear]
+      if front==rear:
+         front=rear=-1
+      else:
+         rear=(rear-1+max)%max
+      print("Deleted item: ", item) 
+
+def display():
+   if front==-1:
+      print("Deque is empty")
+   else:
+      i=front
+      while True:
+         print(queue[i], end=" ")
+         if i==rear:
+            break
+         i=(i+1)%max
+      print()                  
    
 
 
