@@ -181,7 +181,18 @@ def insert_front(item):
       front=(front - 1 + max) %max
       queue[front]=item     
             
+def insert_rear(item):
+   global front, rear
+   if (rear + 1) % max == front:
+      print("OverFlow!!")
+   elif front==-1:
+      front=rear=0
+      queue[rear]=item
+   else:
+      rear=(rear+1) %max
+      queue[rear]=item    
 
+   
 
 
 
