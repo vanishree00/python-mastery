@@ -192,6 +192,17 @@ def insert_rear(item):
       rear=(rear+1) %max
       queue[rear]=item    
 
+def delete_front():
+   global front, rear 
+   if front==-1:
+      print("UnderFlow!!")
+   else:
+      item=queue[front]
+      if front==rear:
+         front=rear=-1
+      else:
+         front=(front+1)%max
+      print("Deleted item: ", item)         
    
 
 
