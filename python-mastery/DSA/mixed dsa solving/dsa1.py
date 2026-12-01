@@ -237,7 +237,40 @@ class Node:
 class FullBinaryTree:
    def __init__(self):
       self.root=None
-      
+   def find_min(self,node):
+      if node is None:
+         return ('inf')
+      left_min=self.find_min(node.left)
+      right_min=self.find_min(node.right)
+      return min(left_min, right_min)
+   def find_max(self,node):
+      if node is None:
+         return ('-inf')
+      left_max=self.find_max(node.left)
+      right_max=self.find_max(node.right)
+      return max(left_max, right_max)
+   def calculate_sum(self,node):
+      if node is None:
+         return 0
+      return (node.data + self.calculate_sum(node.left) + self.calculate_sum(node.right))
+   def pre_order_traversal(self,node):
+      if node is not None:
+         print(node.data, end=" ")
+         self.pre_order_traversal(node.left)
+         self.pre_order_traversal(node.right)
+   def post_order_traversal(self,node):
+      if node is not None:
+         self.post_order_traversal(node.left)
+         self.post_order_traversal(node.right)
+         print(node.data, end=" ")
+   def in_order(self,node):
+      if node is not None:
+         self.in_order(node.left)
+         print(node.data, end=" ")
+         self.in_order(node.right)
+                     
+
+
 
    
 
