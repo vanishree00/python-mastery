@@ -1,234 +1,235 @@
-#find missing number
-nums=[2,1,4,0,5,6]
-n=len(nums)
-expectedSum=n*(n+1)//2
-actualSum=0
-for i in nums:
-    actualSum+=i
-print("the missing number is:", expectedSum-actualSum)    
+# #find missing number
+# nums=[2,1,4,0,5,6]
+# n=len(nums)
+# expectedSum=n*(n+1)//2
+# actualSum=0
+# for i in nums:
+#     actualSum+=i
+# print("the missing number is:", expectedSum-actualSum)    
 
-#reversing string using stack
-class Stack:
-  def __init__(self):
-    self.stack=[]
+# #reversing string using stack
+# class Stack:
+#   def __init__(self):
+#     self.stack=[]
 
-  def push(self,item):
-    self.stack.append(item)
+#   def push(self,item):
+#     self.stack.append(item)
 
-  def pop(self):
-    if not self.is_empty():
-      return self.stack.pop()
-    return None
+#   def pop(self):
+#     if not self.is_empty():
+#       return self.stack.pop()
+#     return None
 
-  def is_empty(self):
-    return len(self.stack)==0
+#   def is_empty(self):
+#     return len(self.stack)==0
 
-def reverse_name(name):
-  stack=Stack()
-  for char in name:
-     stack.push(char)
+# def reverse_name(name):
+#   stack=Stack()
+#   for char in name:
+#      stack.push(char)
 
-  reversed_name=""
-  while not stack.is_empty():
-    reversed_name+=stack.pop()
-  return reversed_name
+#   reversed_name=""
+#   while not stack.is_empty():
+#     reversed_name+=stack.pop()
+#   return reversed_name
 
-name=input("Enter your name: ")
-result=reverse_name(name)
-print("original name:", name)
-print("Reversed name: ", result)
+# name=input("Enter your name: ")
+# result=reverse_name(name)
+# print("original name:", name)
+# print("Reversed name: ", result)
   
-  #paranthesis balance checking
-def is_balanced(input_string):
-    stack=[]
-    pairs={')':'(', ']':'[', '}':'{'}
-    for char in input_string:
-        if char in '([{':
-            stack.append(char)
-        elif char in ')]}':
-            if not stack or stack[-1]!=pairs[char]:
-                return False 
-            stack.pop()
-    return not stack
+#   #paranthesis balance checking
+# def is_balanced(input_string):
+#     stack=[]
+#     pairs={')':'(', ']':'[', '}':'{'}
+#     for char in input_string:
+#         if char in '([{':
+#             stack.append(char)
+#         elif char in ')]}':
+#             if not stack or stack[-1]!=pairs[char]:
+#                 return False 
+#             stack.pop()
+#     return not stack
 
-input_string=input("enter a string: ")
-result=is_balanced(input_string)
-print("The balancing condition is :", result)       
+# input_string=input("enter a string: ")
+# result=is_balanced(input_string)
+# print("The balancing condition is :", result)       
 
-#basic operations using Doubly linked list
-class Node:
-   def __init__(self,data):
-      self.data=data
-      self.next=None
-      self.prev=None
-class DLL:
-   def __init__(self):
-      self.head=None
-   def insert_values(self, values):
-      for value in values:
-         newNode=Node(value)
-         if self.head is None:
-            self.head=newNode
-            newNode.next=newNode
-            newNode.prev=newNode
-         else:
-            tail=self.head.prev
-            newNode.next=self.head
-            newNode.prev=tail
-            tail.next=newNode
-            self.head.prev=newNode
-   def display(self):
-      if self.head is None:
-         print("list is empty")
-         return
-      current=self.head
-      while True:
-         print(current.data, end=" ")
-         current=current.next
-         if current==self.head:  
-            break     
-   def insert_after_value(self,data_after, data_to_insert):     
-      if self.head is None:
-         print("List is empty")
-         return
-      current=self.head
-      while True:
-         if current.data==data_after:
-            newNode=Node(data_to_insert)
-            newNode.next=current.next
-            newNode.prev=current
-            current.next.prev=newNode
-            current.next=newNode
-            print(data_to_insert, "is inserted after ", data_after)
-            return
-         current=current.next
-         if current==self.head:  
-            break
-      print("Value not found in the list")
-   def remove_by_value(self, data):
-      if self.head is None:
-         print("List is empty. Cannot remove data.")
-         return
-      current=self.head
-      while True:
-         if current.data==data:
-            if current.next==current:
-               self.head=None
-            elif current==self.head:     
-               self.head=current.next
-               current.prev.next=current.next
-               current.next.prev=current.prev
-            else:     
-               current.prev.next=current.next
-               current.next.prev=current.prev
-            print(data, "is removed from the list.")
-            return
-         current=current.next
-         if current==self.head:
-            break
-      print(data, "is not found in the list to remove.")  
-   def print_forward(self):
-      if self.head is None:
-         print("List is empty.")
-         return
-      current=self.head
-      print("\n---FORWARD TRAVERSAL---")
-      while True:
-         print(current.data, end=" ")
-         current=current.next
-         if current==self.head:
-            break
-   def print_backward(self):
-      if self.head is None:
-         print("List ise empty.")
-         return
-      current=self.head.prev
-      print("\n---BACKWARD TRAVERSAL---")
-      while True:
-         print(current.data, end =" ")
-         current=current.prev
-         if current==self.head.prev:
-            break
-dll=DLL()
-dll.insert_values(["v", "a", "n", "i"])
-print("\nInitial list: ")
-dll.display()
-print("\nAfter inserting s after i : ")
-dll.insert_after_value("i", "s")
-dll.display()
-print("\nAfter removing s: ")
-dll.remove_by_value("s")
-dll.display()
-print("\nAfter trying to remove h: ")
-dll.remove_by_value("h")
-dll.display()
-dll.print_forward()
-dll.print_backward()
+# #basic operations using Doubly linked list
+# class Node:
+#    def __init__(self,data):
+#       self.data=data
+#       self.next=None
+#       self.prev=None
+# class DLL:
+#    def __init__(self):
+#       self.head=None
+#    def insert_values(self, values):
+#       for value in values:
+#          newNode=Node(value)
+#          if self.head is None:
+#             self.head=newNode
+#             newNode.next=newNode
+#             newNode.prev=newNode
+#          else:
+#             tail=self.head.prev
+#             newNode.next=self.head
+#             newNode.prev=tail
+#             tail.next=newNode
+#             self.head.prev=newNode
+#    def display(self):
+#       if self.head is None:
+#          print("list is empty")
+#          return
+#       current=self.head
+#       while True:
+#          print(current.data, end=" ")
+#          current=current.next
+#          if current==self.head:  
+#             break     
+#    def insert_after_value(self,data_after, data_to_insert):     
+#       if self.head is None:
+#          print("List is empty")
+#          return
+#       current=self.head
+#       while True:
+#          if current.data==data_after:
+#             newNode=Node(data_to_insert)
+#             newNode.next=current.next
+#             newNode.prev=current
+#             current.next.prev=newNode
+#             current.next=newNode
+#             print(data_to_insert, "is inserted after ", data_after)
+#             return
+#          current=current.next
+#          if current==self.head:  
+#             break
+#       print("Value not found in the list")
+#    def remove_by_value(self, data):
+#       if self.head is None:
+#          print("List is empty. Cannot remove data.")
+#          return
+#       current=self.head
+#       while True:
+#          if current.data==data:
+#             if current.next==current:
+#                self.head=None
+#             elif current==self.head:     
+#                self.head=current.next
+#                current.prev.next=current.next
+#                current.next.prev=current.prev
+#             else:     
+#                current.prev.next=current.next
+#                current.next.prev=current.prev
+#             print(data, "is removed from the list.")
+#             return
+#          current=current.next
+#          if current==self.head:
+#             break
+#       print(data, "is not found in the list to remove.")  
+#    def print_forward(self):
+#       if self.head is None:
+#          print("List is empty.")
+#          return
+#       current=self.head
+#       print("\n---FORWARD TRAVERSAL---")
+#       while True:
+#          print(current.data, end=" ")
+#          current=current.next
+#          if current==self.head:
+#             break
+#    def print_backward(self):
+#       if self.head is None:
+#          print("List ise empty.")
+#          return
+#       current=self.head.prev
+#       print("\n---BACKWARD TRAVERSAL---")
+#       while True:
+#          print(current.data, end =" ")
+#          current=current.prev
+#          if current==self.head.prev:
+#             break
+# dll=DLL()
+# dll.insert_values(["v", "a", "n", "i"])
+# print("\nInitial list: ")
+# dll.display()
+# print("\nAfter inserting s after i : ")
+# dll.insert_after_value("i", "s")
+# dll.display()
+# print("\nAfter removing s: ")
+# dll.remove_by_value("s")
+# dll.display()
+# print("\nAfter trying to remove h: ")
+# dll.remove_by_value("h")
+# dll.display()
+# dll.print_forward()
+# dll.print_backward()
 
-#Basic operations of deque using circular array
-max= 5
-queue=[]
-front = -1
-rear = -1
-def insert_front(item):
-   global front, rear
-   if (rear + 1) % max == front:
-      print("OverFlow!!")
-   elif front==-1:
-      front=rear=0
-      queue[front]=item
-   else:
-      front=(front - 1 + max) %max
-      queue[front]=item     
+# #Basic operations of deque using circular array
+# max= 5
+# queue=[]
+# front = -1
+# rear = -1
+# def insert_front(item):
+#    global front, rear
+#    if (rear + 1) % max == front:
+#       print("OverFlow!!")
+#    elif front==-1:
+#       front=rear=0
+#       queue[front]=item
+#    else:
+#       front=(front - 1 + max) %max
+#       queue[front]=item     
             
-def insert_rear(item):
-   global front, rear
-   if (rear + 1) % max == front:
-      print("OverFlow!!")
-   elif front==-1:
-      front=rear=0
-      queue[rear]=item
-   else:
-      rear=(rear+1) %max
-      queue[rear]=item    
+# def insert_rear(item):
+#    global front, rear
+#    if (rear + 1) % max == front:
+#       print("OverFlow!!")
+#    elif front==-1:
+#       front=rear=0
+#       queue[rear]=item
+#    else:
+#       rear=(rear+1) %max
+#       queue[rear]=item    
 
-def delete_front():
-   global front, rear 
-   if front==-1:
-      print("UnderFlow!!")
-   else:
-      item=queue[front]
-      if front==rear:
-         front=rear=-1
-      else:
-         front=(front+1)%max
-      print("Deleted item: ", item)      
+# def delete_front():
+#    global front, rear 
+#    if front==-1:
+#       print("UnderFlow!!")
+#    else:
+#       item=queue[front]
+#       if front==rear:
+#          front=rear=-1
+#       else:
+#          front=(front+1)%max
+#       print("Deleted item: ", item)      
 
-def delete_rear():
-   global front, rear 
-   if front==-1:
-      print("UnderFlow!!")
-   else:
-      item=queue[rear]
-      if front==rear:
-         front=rear=-1
-      else:
-         rear=(rear-1+max)%max
-      print("Deleted item: ", item) 
+# def delete_rear():
+#    global front, rear 
+#    if front==-1:
+#       print("UnderFlow!!")
+#    else:
+#       item=queue[rear]
+#       if front==rear:
+#          front=rear=-1
+#       else:
+#          rear=(rear-1+max)%max
+#       print("Deleted item: ", item) 
 
-def display():
-   if front==-1:
-      print("Deque is empty")
-   else:
-      i=front
-      while True:
-         print(queue[i], end=" ")
-         if i==rear:
-            break
-         i=(i+1)%max
-      print()                  
+# def display():
+#    if front==-1:
+#       print("Deque is empty")
+#    else:
+#       i=front
+#       while True:
+#          print(queue[i], end=" ")
+#          if i==rear:
+#             break
+#          i=(i+1)%max
+#       print()                  
 
 #construct full binary tree and do basic operations
+import random
 class Node:
    def __init__(self,data):
       self.data=data
@@ -268,7 +269,27 @@ class FullBinaryTree:
          self.in_order(node.left)
          print(node.data, end=" ")
          self.in_order(node.right)
-                     
+tree=FullBinaryTree()
+values=random.sample(range(1,101), 10)
+nodes=[Node(value) for value in values]  
+for i in range(len(nodes)):
+   left_index=2*i+1
+   right_index=2*i+2
+   if left_index < len(nodes):
+      nodes[i].left=nodes[left_index]   
+   if right_index < len(nodes):
+      nodes[i].right= nodes[right_index] 
+tree.root=Node[0]
+print("Values inserted are: ", values)
+print("Minimum value: ", tree.find_min(tree.root))
+print("Maximum value: ", tree.find_max(tree.root))
+print("\n---Preorder traversal---")   
+tree.pre_order_traversal(tree.root)          
+print("\n---postOrder traversal---")
+tree.post_order_traversal(tree.root)
+print("\n---inOrder traversal---")
+tree.in_order(tree.root)
+
 
 
 
