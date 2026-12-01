@@ -227,9 +227,19 @@ def display():
             break
          i=(i+1)%max
       print()                  
+
+#construct full binary tree and do basic operations
+class Node:
+   def __init__(self,data):
+      self.data=data
+      self.left=None
+      self.right=None
+class FullBinaryTree:
+   def __init__(self):
+      self.root=None
+      
+
    
-
-
 
 
 
