@@ -229,68 +229,120 @@
 #       print()                  
 
 #construct full binary tree and do basic operations
-import random
-class Node:
-   def __init__(self,data):
-      self.data=data
-      self.left=None
-      self.right=None
-class FullBinaryTree:
-   def __init__(self):
-      self.root=None
-   def find_min(self,node):
-      if node is None:
-         return float('inf')
-      left_min=self.find_min(node.left)
-      right_min=self.find_min(node.right)
-      return min(node.data, left_min, right_min)
-   def find_max(self,node):
-      if node is None:
-         return float('-inf')
-      left_max=self.find_max(node.left)
-      right_max=self.find_max(node.right)
-      return max(node.data, left_max, right_max)
-   def calculate_sum(self,node):
-      if node is None:
-         return 0
-      return (node.data + self.calculate_sum(node.left) + self.calculate_sum(node.right))
-   def pre_order_traversal(self,node):
-      if node is not None:
-         print(node.data, end=" ")
-         self.pre_order_traversal(node.left)
-         self.pre_order_traversal(node.right)
-   def post_order_traversal(self,node):
-      if node is not None:
-         self.post_order_traversal(node.left)
-         self.post_order_traversal(node.right)
-         print(node.data, end=" ")
-   def in_order(self,node):
-      if node is not None:
-         self.in_order(node.left)
-         print(node.data, end=" ")
-         self.in_order(node.right)
-tree=FullBinaryTree()
-values=random.sample(range(1,101), 10)
-nodes=[Node(value) for value in values]  
-for i in range(len(nodes)):
-   left_index=2*i+1
-   right_index=2*i+2
-   if left_index < len(nodes):
-      nodes[i].left=nodes[left_index]   
-   if right_index < len(nodes):
-      nodes[i].right= nodes[right_index] 
-tree.root=nodes[0]
-print("Values inserted are: ", values)
-print("Minimum value: ", tree.find_min(tree.root))
-print("Maximum value: ", tree.find_max(tree.root))
-print("sum of all nodes value: ", tree.calculate_sum(tree.root))
-print("\n---Preorder traversal---")   
-tree.pre_order_traversal(tree.root)          
-print("\n---postOrder traversal---")
-tree.post_order_traversal(tree.root)
-print("\n---inOrder traversal---")
-tree.in_order(tree.root)
+# import random
+# class Node:
+#    def __init__(self,data):
+#       self.data=data
+#       self.left=None
+#       self.right=None
+# class FullBinaryTree:
+#    def __init__(self):
+#       self.root=None
+#    def find_min(self,node):
+#       if node is None:
+#          return float('inf')
+#       left_min=self.find_min(node.left)
+#       right_min=self.find_min(node.right)
+#       return min(node.data, left_min, right_min)
+#    def find_max(self,node):
+#       if node is None:
+#          return float('-inf')
+#       left_max=self.find_max(node.left)
+#       right_max=self.find_max(node.right)
+#       return max(node.data, left_max, right_max)
+#    def calculate_sum(self,node):
+#       if node is None:
+#          return 0
+#       return (node.data + self.calculate_sum(node.left) + self.calculate_sum(node.right))
+#    def pre_order_traversal(self,node):
+#       if node is not None:
+#          print(node.data, end=" ")
+#          self.pre_order_traversal(node.left)
+#          self.pre_order_traversal(node.right)
+#    def post_order_traversal(self,node):
+#       if node is not None:
+#          self.post_order_traversal(node.left)
+#          self.post_order_traversal(node.right)
+#          print(node.data, end=" ")
+#    def in_order(self,node):
+#       if node is not None:
+#          self.in_order(node.left)
+#          print(node.data, end=" ")
+#          self.in_order(node.right)
+# tree=FullBinaryTree()
+# values=random.sample(range(1,101), 10)
+# nodes=[Node(value) for value in values]  
+# for i in range(len(nodes)):
+#    left_index=2*i+1
+#    right_index=2*i+2
+#    if left_index < len(nodes):
+#       nodes[i].left=nodes[left_index]   
+#    if right_index < len(nodes):
+#       nodes[i].right= nodes[right_index] 
+# tree.root=nodes[0]
+# print("Values inserted are: ", values)
+# print("Minimum value: ", tree.find_min(tree.root))
+# print("Maximum value: ", tree.find_max(tree.root))
+# print("sum of all nodes value: ", tree.calculate_sum(tree.root))
+# print("\n---Preorder traversal---")   
+# tree.pre_order_traversal(tree.root)          
+# print("\n---postOrder traversal---")
+# tree.post_order_traversal(tree.root)
+# print("\n---inOrder traversal---")
+# tree.in_order(tree.root)
 
+#Binary search tree basic operations
+class Node:
+    def __init__(self,data):
+        self.data=data
+        self.left=None
+        self.right=None
+class BST:
+    def __init__(self):
+        self.root=None
+    def insert(self,root,data):
+        if root is None: 
+            return Node(data)
+        if data < root.data :
+            root.left=self.insert(root.left, data)
+        elif data > root.data:
+            root.right=self.insert(root.right, data)
+        return root 
+    def search(self,root,data):
+        if root is None:
+            return False
+        if data < root.data:
+            return self.search(root.left, data)
+        return self.search(root.right, data)
+    def find_min(self,root):
+        current=root
+        while current and current.left:
+            current=current.left
+        return current 
+    def delete(self,root,data):
+        if root is None:
+            return None
+        if data < root.data:
+            return self.delete(root.left, data)
+        elif data > root.data:
+            return self.delete(root.right, data)
+        else:
+            if root.left is None:
+                return root.right
+            elif root.right is None:
+                return root.left
+            temp = self.find_min(root.right)
+            root.data=temp.data
+            root.right=self.delete(root.right, temp.data)
+            return root
+    def height(self,root):  
+        if root is None:
+            return 0
+        return 1 + max(self.height(root.left), self.height(root.right)) 
+                
+            
+        
+                      
 
 
 
