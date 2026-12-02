@@ -240,16 +240,16 @@ class FullBinaryTree:
       self.root=None
    def find_min(self,node):
       if node is None:
-         return ('inf')
+         return float('inf')
       left_min=self.find_min(node.left)
       right_min=self.find_min(node.right)
-      return min(left_min, right_min)
+      return min(node.data, left_min, right_min)
    def find_max(self,node):
       if node is None:
-         return ('-inf')
+         return float('-inf')
       left_max=self.find_max(node.left)
       right_max=self.find_max(node.right)
-      return max(left_max, right_max)
+      return max(node.data, left_max, right_max)
    def calculate_sum(self,node):
       if node is None:
          return 0
@@ -279,10 +279,11 @@ for i in range(len(nodes)):
       nodes[i].left=nodes[left_index]   
    if right_index < len(nodes):
       nodes[i].right= nodes[right_index] 
-tree.root=Node[0]
+tree.root=nodes[0]
 print("Values inserted are: ", values)
 print("Minimum value: ", tree.find_min(tree.root))
 print("Maximum value: ", tree.find_max(tree.root))
+print("sum of all nodes value: ", tree.calculate_sum(tree.root))
 print("\n---Preorder traversal---")   
 tree.pre_order_traversal(tree.root)          
 print("\n---postOrder traversal---")
