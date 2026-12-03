@@ -352,7 +352,35 @@ class BST:
             if abs(left_height-right_height)==-1:
                 return -1
             return check_height(root) != -1
-        
+    def inorder(self,root):
+        if root:
+            self.inorder(root.left)
+            print(root.data, end=" ")
+            self.inorder(root.right)    
+tree=BST()
+root=None
+values=[12,35,14,97,36,65,89]
+for value in values:
+    root=tree.insert(root, value)
+print("Initial BST values: ", values) 
+new_value=39
+root=tree.insert(root, new_value)
+print("After inserting : ", new_value)
+tree.inorder(root)    
+print("Height of the tree: ", tree.height(root))   
+delete_value=35
+root=tree.delete(root, delete_value)
+print("After deleting value: ", delete_value)
+tree.inorder(root)
+if tree.is_balanced(root):
+    print("BST is balanced")
+else:
+    print("BST is not balanced")
+search_value=60
+if tree.search(root, search_value):
+    print(search_value, ":found in the BST")
+else:
+    print(search_value, ":not found in the BST")                
                 
                 
             
