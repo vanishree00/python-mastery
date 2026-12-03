@@ -323,9 +323,9 @@ class BST:
         if root is None:
             return None
         if data < root.data:
-            return self.delete(root.left, data)
+            root.left= self.delete(root.left, data)
         elif data > root.data:
-            return self.delete(root.right, data)
+            root.right= self.delete(root.right, data)
         else:
             if root.left is None:
                 return root.right
@@ -334,7 +334,7 @@ class BST:
             temp = self.find_min(root.right)
             root.data=temp.data
             root.right=self.delete(root.right, temp.data)
-            return root
+        return root
     def height(self,root):  
         if root is None:
             return 0
@@ -366,16 +366,16 @@ print("Initial BST values: ", values)
 new_value=39
 root=tree.insert(root, new_value)
 print("After inserting : ", new_value)
-tree.inorder(root)    
-print("Height of the tree: ", tree.height(root))   
+tree.inorder(root)   
+print("\nHeight of the tree: ", tree.height(root))   
 delete_value=35
 root=tree.delete(root, delete_value)
-print("After deleting value: ", delete_value)
+print("\nAfter deleting value: ", delete_value)
 tree.inorder(root)
 if tree.is_balanced(root):
-    print("BST is balanced")
+    print("\nBST is balanced")
 else:
-    print("BST is not balanced")
+    print("\nBST is not balanced")
 search_value=60
 if tree.search(root, search_value):
     print(search_value, ":found in the BST")
