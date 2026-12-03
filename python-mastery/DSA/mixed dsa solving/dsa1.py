@@ -339,6 +339,21 @@ class BST:
         if root is None:
             return 0
         return 1 + max(self.height(root.left), self.height(root.right)) 
+    def is_balanced(self,root):
+        def check_height(node):
+            if node is None:
+                return 0
+            left_height=check_height(node.left)
+            if left_height==-1:
+                return -1
+            right_height=check_height(node.right)
+            if right_height==-1:
+                return -1
+            if abs(left_height-right_height)==-1:
+                return -1
+            return check_height(root) != -1
+        
+                
                 
             
         
