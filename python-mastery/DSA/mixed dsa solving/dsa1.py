@@ -391,17 +391,31 @@ class Heap:
         heapq.heappush(self.heap, -value)       
     def find_max(self):
         if self.heap:
-            -heapq.heappop(self.heap)
+            return -self.heap[0]
         return None   
     def delete_max(self):
         if self.heap:
-            -heapq.heappop(self.heap)
+            return -heapq.heappop(self.heap)
         return None
     def build_heap(self,elements):
         for element in elements:
             self.insert(element)    
     def display(self):
-        return [-x for x in self.heap]   
+        return [-x for x in self.heap] 
+elements=[2,4,6,8,10,12,14,16,18,20]    
+max_heap=Heap()     
+max_heap.build_heap(elements)
+print("Initial max heap: ", max_heap.display())
+rollNumSum=12
+max_heap.insert(rollNumSum)
+print("After inserting: ", rollNumSum, " Max heap is: ", max_heap.display())
+max_element=max_heap.find_max()
+print("\nMax element in the Max heap: ", max_element)
+first_deleted=max_heap.delete_max()
+print("\nAfter deleting 1st max element, the heap is: ", max_heap.display())
+second_deleted=max_heap.delete_max()
+print("\nAfter deleting 2nd max element, the heap is: ", max_heap.display())
+
                         
             
         
