@@ -292,97 +292,117 @@
 # tree.in_order(tree.root)
 
 #Binary search tree basic operations
-class Node:
-    def __init__(self,data):
-        self.data=data
-        self.left=None
-        self.right=None
-class BST:
+# class Node:
+#     def __init__(self,data):
+#         self.data=data
+#         self.left=None
+#         self.right=None
+# class BST:
+#     def __init__(self):
+#         self.root=None
+#     def insert(self,root,data):
+#         if root is None: 
+#             return Node(data)
+#         if data < root.data :
+#             root.left=self.insert(root.left, data)
+#         elif data > root.data:
+#             root.right=self.insert(root.right, data)
+#         return root 
+#     def search(self,root,data):
+#         if root is None:
+#             return False
+#         if data < root.data:
+#             return self.search(root.left, data)
+#         return self.search(root.right, data)
+#     def find_min(self,root):
+#         current=root
+#         while current and current.left:
+#             current=current.left
+#         return current 
+#     def delete(self,root,data):
+#         if root is None:
+#             return None
+#         if data < root.data:
+#             root.left= self.delete(root.left, data)
+#         elif data > root.data:
+#             root.right= self.delete(root.right, data)
+#         else:
+#             if root.left is None:
+#                 return root.right
+#             elif root.right is None:
+#                 return root.left
+#             temp = self.find_min(root.right)
+#             root.data=temp.data
+#             root.right=self.delete(root.right, temp.data)
+#         return root
+#     def height(self,root):  
+#         if root is None:
+#             return 0
+#         return 1 + max(self.height(root.left), self.height(root.right)) 
+#     def is_balanced(self,root):
+#         def check_height(node):
+#             if node is None:
+#                 return 0
+#             left_height=check_height(node.left)
+#             if left_height==-1:
+#                 return -1
+#             right_height=check_height(node.right)
+#             if right_height==-1:
+#                 return -1
+#             if abs(left_height-right_height)==-1:
+#                 return -1
+#             return check_height(root) != -1
+#     def inorder(self,root):
+#         if root:
+#             self.inorder(root.left)
+#             print(root.data, end=" ")
+#             self.inorder(root.right)    
+# tree=BST()
+# root=None
+# values=[12,35,14,97,36,65,89]
+# for value in values:
+#     root=tree.insert(root, value)
+# print("Initial BST values: ", values) 
+# new_value=39
+# root=tree.insert(root, new_value)
+# print("After inserting : ", new_value)
+# tree.inorder(root)   
+# print("\nHeight of the tree: ", tree.height(root))   
+# delete_value=35
+# root=tree.delete(root, delete_value)
+# print("\nAfter deleting value: ", delete_value)
+# tree.inorder(root)
+# if tree.is_balanced(root):
+#     print("\nBST is balanced")
+# else:
+#     print("\nBST is not balanced")
+# search_value=60
+# if tree.search(root, search_value):
+#     print(search_value, ":found in the BST")
+# else:
+#     print(search_value, ":not found in the BST")                
+                
+#Heap construction
+import heapq
+class Heap:
     def __init__(self):
-        self.root=None
-    def insert(self,root,data):
-        if root is None: 
-            return Node(data)
-        if data < root.data :
-            root.left=self.insert(root.left, data)
-        elif data > root.data:
-            root.right=self.insert(root.right, data)
-        return root 
-    def search(self,root,data):
-        if root is None:
-            return False
-        if data < root.data:
-            return self.search(root.left, data)
-        return self.search(root.right, data)
-    def find_min(self,root):
-        current=root
-        while current and current.left:
-            current=current.left
-        return current 
-    def delete(self,root,data):
-        if root is None:
-            return None
-        if data < root.data:
-            root.left= self.delete(root.left, data)
-        elif data > root.data:
-            root.right= self.delete(root.right, data)
-        else:
-            if root.left is None:
-                return root.right
-            elif root.right is None:
-                return root.left
-            temp = self.find_min(root.right)
-            root.data=temp.data
-            root.right=self.delete(root.right, temp.data)
-        return root
-    def height(self,root):  
-        if root is None:
-            return 0
-        return 1 + max(self.height(root.left), self.height(root.right)) 
-    def is_balanced(self,root):
-        def check_height(node):
-            if node is None:
-                return 0
-            left_height=check_height(node.left)
-            if left_height==-1:
-                return -1
-            right_height=check_height(node.right)
-            if right_height==-1:
-                return -1
-            if abs(left_height-right_height)==-1:
-                return -1
-            return check_height(root) != -1
-    def inorder(self,root):
-        if root:
-            self.inorder(root.left)
-            print(root.data, end=" ")
-            self.inorder(root.right)    
-tree=BST()
-root=None
-values=[12,35,14,97,36,65,89]
-for value in values:
-    root=tree.insert(root, value)
-print("Initial BST values: ", values) 
-new_value=39
-root=tree.insert(root, new_value)
-print("After inserting : ", new_value)
-tree.inorder(root)   
-print("\nHeight of the tree: ", tree.height(root))   
-delete_value=35
-root=tree.delete(root, delete_value)
-print("\nAfter deleting value: ", delete_value)
-tree.inorder(root)
-if tree.is_balanced(root):
-    print("\nBST is balanced")
-else:
-    print("\nBST is not balanced")
-search_value=60
-if tree.search(root, search_value):
-    print(search_value, ":found in the BST")
-else:
-    print(search_value, ":not found in the BST")                
-                
-                
+        self.heap=[] 
+    def insert(self,value):
+        heapq.heappush(self.heap, -value)       
+    def find_max(self):
+        if self.heap:
+            -heapq.heappop(self.heap)
+        return None   
+    def delete_max(self):
+        if self.heap:
+            -heapq.heappop(self.heap)
+        return None
+    def build_heap(self,elements):
+        for element in elements:
+            self.insert(element)    
+    def display(self):
+        return [-x for x in self.heap]   
+                        
             
         
                       
