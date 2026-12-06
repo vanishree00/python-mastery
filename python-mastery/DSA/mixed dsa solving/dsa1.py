@@ -383,41 +383,68 @@
 #     print(search_value, ":not found in the BST")                
                 
 #Heap construction
-import heapq
-class Heap:
-    def __init__(self):
-        self.heap=[] 
-    def insert(self,value):
-        heapq.heappush(self.heap, -value)       
-    def find_max(self):
-        if self.heap:
-            return -self.heap[0]
-        return None   
-    def delete_max(self):
-        if self.heap:
-            return -heapq.heappop(self.heap)
-        return None
-    def build_heap(self,elements):
-        for element in elements:
-            self.insert(element)    
-    def display(self):
-        return [-x for x in self.heap] 
-elements=[2,4,6,8,10,12,14,16,18,20]    
-max_heap=Heap()     
-max_heap.build_heap(elements)
-print("Initial max heap: ", max_heap.display())
-rollNumSum=12
-max_heap.insert(rollNumSum)
-print("After inserting: ", rollNumSum, " Max heap is: ", max_heap.display())
-max_element=max_heap.find_max()
-print("\nMax element in the Max heap: ", max_element)
-first_deleted=max_heap.delete_max()
-print("\nAfter deleting 1st max element, the heap is: ", max_heap.display())
-second_deleted=max_heap.delete_max()
-print("\nAfter deleting 2nd max element, the heap is: ", max_heap.display())
+# import heapq
+# class Heap:
+#     def __init__(self):
+#         self.heap=[] 
+#     def insert(self,value):
+#         heapq.heappush(self.heap, -value)       
+#     def find_max(self):
+#         if self.heap:
+#             return -self.heap[0]
+#         return None   
+#     def delete_max(self):
+#         if self.heap:
+#             return -heapq.heappop(self.heap)
+#         return None
+#     def build_heap(self,elements):
+#         for element in elements:
+#             self.insert(element)    
+#     def display(self):
+#         return [-x for x in self.heap] 
+# elements=[2,4,6,8,10,12,14,16,18,20]    
+# max_heap=Heap()     
+# max_heap.build_heap(elements)
+# print("Initial max heap: ", max_heap.display())
+# rollNumSum=12
+# max_heap.insert(rollNumSum)
+# print("After inserting: ", rollNumSum, " Max heap is: ", max_heap.display())
+# max_element=max_heap.find_max()
+# print("\nMax element in the Max heap: ", max_element)
+# first_deleted=max_heap.delete_max()
+# print("\nAfter deleting 1st max element, the heap is: ", max_heap.display())
+# second_deleted=max_heap.delete_max()
+# print("\nAfter deleting 2nd max element, the heap is: ", max_heap.display())
 
-                        
-            
+#Array operations simple program
+array=[]
+n=int(input("Enter number of elements ou want store in array: "))
+for i in range(n):
+    userInput=int(input(f"enter element {i+1} :"))
+    array.append(userInput)
+print("Initial array elements : ", array)
+n1=int(input("Enter the number you want insert: "))
+index=int(input(f"Enter index to insert {n1} element: "))
+array.insert(index, n1)
+print(f"\nAfter inserting {n1} at {index} index...")
+print("Array elements are : ", array)
+n2=int(input("\nEnter the position which you want to delete the value: "))
+del array[n2]
+print("\nAfter deleting elment from specifed position: ")
+print("Array elements are: ", array)
+found=False
+key=int(input("Enter key to search in array : "))
+for i in array:
+    if i==key:
+        Found=True
+        break
+if found:
+    print("Key found!!")
+else:
+    print("key not found!!")        
+   
+print(max(array), "->largest element")
+print(min(array), "->Smallest element")            
         
                       
 
