@@ -432,16 +432,13 @@ n2=int(input("\nEnter the position which you want to delete the value: "))
 del array[n2]
 print("\nAfter deleting elment from specifed position: ")
 print("Array elements are: ", array)
-found=False
+
 key=int(input("Enter key to search in array : "))
 for i in array:
     if i==key:
-        Found=True
+        print("Key found!!")
         break
-if found:
-    print("Key found!!")
-else:
-    print("key not found!!")        
+    print("key not found")
    
 print(max(array), "->largest element")
 print(min(array), "->Smallest element")
