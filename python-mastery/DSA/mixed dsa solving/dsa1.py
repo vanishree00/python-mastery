@@ -417,42 +417,45 @@
 # print("\nAfter deleting 2nd max element, the heap is: ", max_heap.display())
 
 #Array operations simple program
-array=[]
-n=int(input("Enter number of elements ou want store in array: "))
-for i in range(n):
-    userInput=int(input(f"enter element {i+1} :"))
-    array.append(userInput)
-print("Initial array elements : ", array)
-n1=int(input("Enter the number you want insert: "))
-index=int(input(f"Enter index to insert {n1} element: "))
-array.insert(index, n1)
-print(f"\nAfter inserting {n1} at {index} index...")
-print("Array elements are : ", array)
-n2=int(input("\nEnter the position which you want to delete the value: "))
-del array[n2]
-print("\nAfter deleting elment from specifed position: ")
-print("Array elements are: ", array)
+# array=[]
+# n=int(input("Enter number of elements ou want store in array: "))
+# for i in range(n):
+#     userInput=int(input(f"enter element {i+1} :"))
+#     array.append(userInput)
+# print("Initial array elements : ", array)
+# n1=int(input("Enter the number you want insert: "))
+# index=int(input(f"Enter index to insert {n1} element: "))
+# array.insert(index, n1)
+# print(f"\nAfter inserting {n1} at {index} index...")
+# print("Array elements are : ", array)
+# n2=int(input("\nEnter the position which you want to delete the value: "))
+# del array[n2]
+# print("\nAfter deleting elment from specifed position: ")
+# print("Array elements are: ", array)
 
-key=int(input("Enter key to search in array : "))
-for i in array:
-    if i==key:
-        print("Key found!!")
-        break
-    print("key not found")
+# key=int(input("Enter key to search in array : "))
+# for i in array:
+#     if i==key:
+#         print("Key found!!")
+#         break
+#     print("key not found")
    
-print(max(array), "->largest element")
-print(min(array), "->Smallest element")
-array.remove(max(array))
-second_largest=max(array)            
-print("Second largest element: ", second_largest)        
+# print(max(array), "->largest element")
+# print(min(array), "->Smallest element")
+# array.remove(max(array))
+# second_largest=max(array)            
+# print("Second largest element: ", second_largest)        
                       
-
-
-
-   
-
-
-
-
-    
-    
+#selection sort
+def selectionSort(arr):
+    n=len(arr)
+    for i in range(n-1):
+        min_index=i
+        for j in range(i+1, n):
+            if arr[j]< arr[min_index]:
+                min_index=j
+        arr[i], arr[min_index]=arr[min_index], arr[i]         
+    return arr
+arr=[5, 7, 8, 1, 9, 0 ]
+print("Original array:", arr)    
+print("Sorted array: ", selectionSort(arr)) 
