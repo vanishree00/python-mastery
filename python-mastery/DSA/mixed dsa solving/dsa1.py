@@ -444,8 +444,10 @@ else:
     print("key not found!!")        
    
 print(max(array), "->largest element")
-print(min(array), "->Smallest element")            
-        
+print(min(array), "->Smallest element")
+array.remove(max(array))
+second_largest=max(array)            
+print("Second largest element: ", second_largest)        
                       
 
 
