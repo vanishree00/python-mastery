@@ -447,15 +447,32 @@
 # print("Second largest element: ", second_largest)        
                       
 #selection sort
-def selectionSort(arr):
-    n=len(arr)
-    for i in range(n-1):
-        min_index=i
-        for j in range(i+1, n):
-            if arr[j]< arr[min_index]:
-                min_index=j
-        arr[i], arr[min_index]=arr[min_index], arr[i]         
-    return arr
-arr=[5, 7, 8, 1, 9, 0 ]
-print("Original array:", arr)    
-print("Sorted array: ", selectionSort(arr)) 
+# def selectionSort(arr):
+#     n=len(arr)
+#     for i in range(n-1):
+#         min_index=i
+#         for j in range(i+1, n):
+#             if arr[j]< arr[min_index]:
+#                 min_index=j
+#         arr[i], arr[min_index]=arr[min_index], arr[i]         
+#     return arr
+# arr=[5, 7, 8, 1, 9, 0 ]
+# print("Original array:", arr)    
+# print("Sorted array: ", selectionSort(arr)) 
+
+#quick sort
+def quickSort(array):
+    if len(array) <=1:
+        return array
+    pivot=array[0]
+    left=[]
+    right=[]
+    for i in array[1:]:
+        if i < pivot:
+            left.append(i)
+        else:
+            right.append(i)
+    return quickSort(left) + [pivot] + quickSort(right)
+array=[55, 45, 30, 25, 26, 12, 32, 1, 0]
+print("Original array: ", array)
+print("Sorted array: ", quickSort(array))            
