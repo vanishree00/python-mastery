@@ -446,7 +446,7 @@
 # second_largest=max(array)            
 # print("Second largest element: ", second_largest)        
                       
-#selection sort
+#selection sort(asscending order)
 # def selectionSort(arr):
 #     n=len(arr)
 #     for i in range(n-1):
@@ -460,19 +460,34 @@
 # print("Original array:", arr)    
 # print("Sorted array: ", selectionSort(arr)) 
 
+#selection sort(descending order)
+def selectionSort(arr):
+    n=len(arr)
+    for i in range(n-1):
+        max_index=i
+        for j in range(i+1, n):
+            if arr[j]>arr[max_index]:
+                max_index=j
+        arr[i], arr[max_index] = arr[max_index], arr[i]     
+    return arr
+arr=[3, 5, 1, 0, 9, 26, 20, 24, 100, 99, 88]
+print("Original array: ", arr)
+print("Sorted array: ", selectionSort(arr))       
+
+
 #quick sort
-def quickSort(array):
-    if len(array) <=1:
-        return array
-    pivot=array[0]
-    left=[]
-    right=[]
-    for i in array[1:]:
-        if i < pivot:
-            left.append(i)
-        else:
-            right.append(i)
-    return quickSort(left) + [pivot] + quickSort(right)
-array=[55, 45, 30, 25, 26, 12, 32, 1, 0]
-print("Original array: ", array)
-print("Sorted array: ", quickSort(array))            
+# def quickSort(array):
+#     if len(array) <=1:
+#         return array
+#     pivot=array[0]
+#     left=[]
+#     right=[]
+#     for i in array[1:]:
+#         if i < pivot:
+#             left.append(i)
+#         else:
+#             right.append(i)
+#     return quickSort(left) + [pivot] + quickSort(right)
+# array=[55, 45, 30, 25, 26, 12, 32, 1, 0]
+# print("Original array: ", array)
+# print("Sorted array: ", quickSort(array))            
