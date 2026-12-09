@@ -461,21 +461,21 @@
 # print("Sorted array: ", selectionSort(arr)) 
 
 #selection sort(descending order)
-def selectionSort(arr):
-    n=len(arr)
-    for i in range(n-1):
-        max_index=i
-        for j in range(i+1, n):
-            if arr[j]>arr[max_index]:
-                max_index=j
-        arr[i], arr[max_index] = arr[max_index], arr[i]     
-    return arr
-arr=[3, 5, 1, 0, 9, 26, 20, 24, 100, 99, 88]
-print("Original array: ", arr)
-print("Sorted array: ", selectionSort(arr))       
+# def selectionSort(arr):
+#     n=len(arr)
+#     for i in range(n-1):
+#         max_index=i
+#         for j in range(i+1, n):
+#             if arr[j]>arr[max_index]:
+#                 max_index=j
+#         arr[i], arr[max_index] = arr[max_index], arr[i]     
+#     return arr
+# arr=[3, 5, 1, 0, 9, 26, 20, 24, 100, 99, 88]
+# print("Original array: ", arr)
+# print("Sorted array: ", selectionSort(arr))       
 
 
-#quick sort
+#quick sort 1st position as pivot
 # def quickSort(array):
 #     if len(array) <=1:
 #         return array
@@ -491,3 +491,23 @@ print("Sorted array: ", selectionSort(arr))
 # array=[55, 45, 30, 25, 26, 12, 32, 1, 0]
 # print("Original array: ", array)
 # print("Sorted array: ", quickSort(array))            
+
+#quick sort any position as pivot
+def quickSort(arr, pivot_index):
+    if len(arr)<=1:
+        return arr
+    pivot=arr[pivot_index]
+    left=[]
+    right=[]
+    for i in range(len(arr)):
+        if i==pivot_index:
+            continue
+        if arr[i]< pivot:
+            left.append(arr[i])
+        else:
+            right.append(arr[i])    
+    return quickSort(left, len(left)//2) + [pivot] + quickSort(right, len(right)//2)
+arr=[77, 23, 12, 25, 70, 15, 63]
+pivot_index=int(input("enter index number you want to take it as pivot: "))
+print("original array: ",arr)
+print("sorted array: ", quickSort(arr, pivot_index))
