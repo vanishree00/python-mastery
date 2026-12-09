@@ -493,21 +493,45 @@
 # print("Sorted array: ", quickSort(array))            
 
 #quick sort any position as pivot
-def quickSort(arr, pivot_index):
-    if len(arr)<=1:
-        return arr
-    pivot=arr[pivot_index]
-    left=[]
-    right=[]
-    for i in range(len(arr)):
-        if i==pivot_index:
-            continue
-        if arr[i]< pivot:
-            left.append(arr[i])
+# def quickSort(arr, pivot_index):
+#     if len(arr)<=1:
+#         return arr
+#     pivot=arr[pivot_index]
+#     left=[]
+#     right=[]
+#     for i in range(len(arr)):
+#         if i==pivot_index:
+#             continue
+#         if arr[i]< pivot:
+#             left.append(arr[i])
+#         else:
+#             right.append(arr[i])    
+#     return quickSort(left, len(left)//2) + [pivot] + quickSort(right, len(right)//2)
+# arr=[77, 23, 12, 25, 70, 15, 63]
+# pivot_index=int(input("enter index number you want to take it as pivot: "))
+# print("original array: ",arr)
+# print("sorted array: ", quickSort(arr, pivot_index))
+
+#Music Playlist Management 🎵
+class Node:
+    def __init__(self,data):
+        self.data=data
+        self.next=None
+class LinkedList():
+    def __init__(self):
+        self.head=None
+    def insert_new_song_atEnd(self,data):
+        newNode=Node(data)
+        if self.head is None:
+            self.head==newNode
+            newNode.next=None
         else:
-            right.append(arr[i])    
-    return quickSort(left, len(left)//2) + [pivot] + quickSort(right, len(right)//2)
-arr=[77, 23, 12, 25, 70, 15, 63]
-pivot_index=int(input("enter index number you want to take it as pivot: "))
-print("original array: ",arr)
-print("sorted array: ", quickSort(arr, pivot_index))
+            current=self.head
+            while current !=None:
+                current=current.next
+            current.next=newNode
+            newNode.next=None
+                
+
+                
+            
