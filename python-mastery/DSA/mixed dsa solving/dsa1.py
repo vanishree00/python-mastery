@@ -523,15 +523,29 @@ class LinkedList():
     def insert_new_song_atEnd(self,data):
         newNode=Node(data)
         if self.head is None:
-            self.head==newNode
+            self.head=newNode
             newNode.next=None
         else:
             current=self.head
-            while current !=None:
+            while current.next !=None:
                 current=current.next
             current.next=newNode
-            newNode.next=None
-                
+    def insert_new_song_atPosition(self, data, position):
+        newNode = Node(data)
+
+        if position == 1:
+          newNode.next = self.head
+          self.head = newNode
+        else:
+          current = self.head
+
+          for i in range(position - 2):
+             current = current.next
+
+          newNode.next = current.next
+          current.next = newNode
+ 
+ 
 
                 
             
