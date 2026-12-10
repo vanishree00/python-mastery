@@ -559,7 +559,19 @@ class LinkedList():
                 print("song deleted!!")
                 return
             current=current.next
+        print("song not found!!") 
+    def search_by_songName(self,song):
+        if self.head is None:
+            print("song list is empty!!")
+            return
+        current=self.head
+        while current is not None:
+            if current.data==song:
+                print(song, "->song found!!")
+                return
+            current=current.next
         print("song not found!!")    
+
 
                 
             
