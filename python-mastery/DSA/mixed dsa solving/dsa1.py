@@ -544,8 +544,22 @@ class LinkedList():
 
           newNode.next = current.next
           current.next = newNode
- 
- 
+    def delete_song_byName(self, song):
+        if self.head==None:
+            print("Song list is empty!!")
+            return
+        if self.head.data==song:
+            self.head=self.head.next
+            print("Song deleted")
+            return
+        current=self.head
+        while current.next !=None:
+            if current.next.data==song:
+                current.next=current.next.next
+                print("song deleted!!")
+                return
+            current=current.next
+        print("song not found!!")    
 
                 
             
