@@ -594,7 +594,23 @@ class LinkedList():
 
          print("Total songs:", count)
     
-    
+    def reverse_playlist(self):                            
+         prev = None
+         current = self.head
+
+         while current is not None:
+              nextNode = current.next
+              current.next = prev
+              prev = current
+              current = nextNode
+
+         self.head = prev
+         print("Playlist reversed successfully!")
+#- nextNode saves the remaining linked list.
+#- current.next = prev reverses the link.
+#- prev = current moves the previous pointer.
+#- current = nextNode moves to the next node.
+#- self.head = prev updates the head.    
 
 
                 
