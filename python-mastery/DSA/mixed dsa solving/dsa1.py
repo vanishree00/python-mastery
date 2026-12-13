@@ -584,6 +584,16 @@ class LinkedList():
            current = current.next
 
         print("None")
+    def count_songs(self):
+         count = 0
+         current = self.head
+
+         while current is not None:
+             count += 1
+             current = current.next
+
+         print("Total songs:", count)
+    
     
 
 
