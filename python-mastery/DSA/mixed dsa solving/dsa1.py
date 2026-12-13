@@ -571,6 +571,20 @@ class LinkedList():
                 return
             current=current.next
         print("song not found!!")    
+    
+    def display_playlist(self):
+        if self.head is None:
+           print("Playlist is empty!!")
+           return
+
+        current = self.head
+
+        while current is not None:
+           print(current.data, end=" -> ")
+           current = current.next
+
+        print("None")
+    
 
 
                 
