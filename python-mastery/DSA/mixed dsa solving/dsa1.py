@@ -606,12 +606,21 @@ class LinkedList():
 
          self.head = prev
          print("Playlist reversed successfully!")
+         self.display_playlist()
 #- nextNode saves the remaining linked list.
 #- current.next = prev reverses the link.
 #- prev = current moves the previous pointer.
 #- current = nextNode moves to the next node.
 #- self.head = prev updates the head.    
-
-
+ll=LinkedList()
+ll.insert_new_song_atEnd("Biggest hits & pops")
+ll.insert_new_song_atEnd("All-Time favorites")
+ll.insert_new_song_atEnd("chill & healing vibes")
+ll.display_playlist()
+ll.insert_new_song_atPosition("Genre & activity mixes", 3)
+ll.display_playlist()
+ll.search_by_songName("you're the night")
+ll.count_songs()
+ll.reverse_playlist()
                 
             
