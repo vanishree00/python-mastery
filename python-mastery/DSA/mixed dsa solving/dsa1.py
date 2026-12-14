@@ -513,114 +513,131 @@
 # print("sorted array: ", quickSort(arr, pivot_index))
 
 #Music Playlist Management 🎵
-class Node:
-    def __init__(self,data):
-        self.data=data
-        self.next=None
-class LinkedList():
+# class Node:
+#     def __init__(self,data):
+#         self.data=data
+#         self.next=None
+# class LinkedList():
+#     def __init__(self):
+#         self.head=None
+#     def insert_new_song_atEnd(self,data):
+#         newNode=Node(data)
+#         if self.head is None:
+#             self.head=newNode
+#             newNode.next=None
+#         else:
+#             current=self.head
+#             while current.next !=None:
+#                 current=current.next
+#             current.next=newNode
+#     def insert_new_song_atPosition(self, data, position):
+#         newNode = Node(data)
+
+#         if position == 1:
+#           newNode.next = self.head
+#           self.head = newNode
+#         else:
+#           current = self.head
+
+#           for i in range(position - 2):
+#              current = current.next
+
+#           newNode.next = current.next
+#           current.next = newNode
+#     def delete_song_byName(self, song):
+#         if self.head==None:
+#             print("Song list is empty!!")
+#             return
+#         if self.head.data==song:
+#             self.head=self.head.next
+#             print("Song deleted")
+#             return
+#         current=self.head
+#         while current.next !=None:
+#             if current.next.data==song:
+#                 current.next=current.next.next
+#                 print("song deleted!!")
+#                 return
+#             current=current.next
+#         print("song not found!!") 
+#     def search_by_songName(self,song):
+#         if self.head is None:
+#             print("song list is empty!!")
+#             return
+#         current=self.head
+#         while current is not None:
+#             if current.data==song:
+#                 print(song, "->song found!!")
+#                 return
+#             current=current.next
+#         print("song not found!!")    
+    
+#     def display_playlist(self):
+#         if self.head is None:
+#            print("Playlist is empty!!")
+#            return
+
+#         current = self.head
+
+#         while current is not None:
+#            print(current.data, end=" -> ")
+#            current = current.next
+
+#         print("None")
+#     def count_songs(self):
+#          count = 0
+#          current = self.head
+
+#          while current is not None:
+#              count += 1
+#              current = current.next
+
+#          print("Total songs:", count)
+    
+#     def reverse_playlist(self):                            
+#          prev = None
+#          current = self.head
+
+#          while current is not None:
+#               nextNode = current.next
+#               current.next = prev
+#               prev = current
+#               current = nextNode
+
+#          self.head = prev
+#          print("Playlist reversed successfully!")
+#          self.display_playlist()
+# #- nextNode saves the remaining linked list.
+# #- current.next = prev reverses the link.
+# #- prev = current moves the previous pointer.
+# #- current = nextNode moves to the next node.
+# #- self.head = prev updates the head.    
+# ll=LinkedList()
+# ll.insert_new_song_atEnd("Biggest hits & pops")
+# ll.insert_new_song_atEnd("All-Time favorites")
+# ll.insert_new_song_atEnd("chill & healing vibes")
+# ll.display_playlist()
+# ll.insert_new_song_atPosition("Genre & activity mixes", 3)
+# ll.display_playlist()
+# ll.search_by_songName("you're the night")
+# ll.count_songs()
+# ll.reverse_playlist()
+
+#Browser History Management
+class Stack:
     def __init__(self):
-        self.head=None
-    def insert_new_song_atEnd(self,data):
-        newNode=Node(data)
-        if self.head is None:
-            self.head=newNode
-            newNode.next=None
-        else:
-            current=self.head
-            while current.next !=None:
-                current=current.next
-            current.next=newNode
-    def insert_new_song_atPosition(self, data, position):
-        newNode = Node(data)
-
-        if position == 1:
-          newNode.next = self.head
-          self.head = newNode
-        else:
-          current = self.head
-
-          for i in range(position - 2):
-             current = current.next
-
-          newNode.next = current.next
-          current.next = newNode
-    def delete_song_byName(self, song):
-        if self.head==None:
-            print("Song list is empty!!")
-            return
-        if self.head.data==song:
-            self.head=self.head.next
-            print("Song deleted")
-            return
-        current=self.head
-        while current.next !=None:
-            if current.next.data==song:
-                current.next=current.next.next
-                print("song deleted!!")
-                return
-            current=current.next
-        print("song not found!!") 
-    def search_by_songName(self,song):
-        if self.head is None:
-            print("song list is empty!!")
-            return
-        current=self.head
-        while current is not None:
-            if current.data==song:
-                print(song, "->song found!!")
-                return
-            current=current.next
-        print("song not found!!")    
-    
-    def display_playlist(self):
-        if self.head is None:
-           print("Playlist is empty!!")
-           return
-
-        current = self.head
-
-        while current is not None:
-           print(current.data, end=" -> ")
-           current = current.next
-
-        print("None")
-    def count_songs(self):
-         count = 0
-         current = self.head
-
-         while current is not None:
-             count += 1
-             current = current.next
-
-         print("Total songs:", count)
-    
-    def reverse_playlist(self):                            
-         prev = None
-         current = self.head
-
-         while current is not None:
-              nextNode = current.next
-              current.next = prev
-              prev = current
-              current = nextNode
-
-         self.head = prev
-         print("Playlist reversed successfully!")
-         self.display_playlist()
-#- nextNode saves the remaining linked list.
-#- current.next = prev reverses the link.
-#- prev = current moves the previous pointer.
-#- current = nextNode moves to the next node.
-#- self.head = prev updates the head.    
-ll=LinkedList()
-ll.insert_new_song_atEnd("Biggest hits & pops")
-ll.insert_new_song_atEnd("All-Time favorites")
-ll.insert_new_song_atEnd("chill & healing vibes")
-ll.display_playlist()
-ll.insert_new_song_atPosition("Genre & activity mixes", 3)
-ll.display_playlist()
-ll.search_by_songName("you're the night")
-ll.count_songs()
-ll.reverse_playlist()
-                
+        self.stack=[]
+        self.top=-1
+    def push(self,webpage):
+        self.stack.append(webpage)
+        self.top+=1
+        print(webpage, "->pushed to stack sucessfully..")
+s=Stack()
+s.push("Github")
+s.push("Youtube")
+s.push("Google")
+s.push("Instagram")
+s.push("WhatsApp")                     
+print("Stack:", s.stack)
+print("Top:", s.top)
             
