@@ -640,6 +640,11 @@ class Stack:
             removed = self.stack.pop()
             self.top -= 1
             print(removed, "removed from browser history!")
+    def peek(self):
+        if self.top==-1:
+            print("stack is empty!!")
+        else:
+            print("Top element: ", self.stack[self.top])            
        
 s=Stack()
 s.push("Github")
@@ -650,4 +655,4 @@ s.push("WhatsApp")
 s.pop()                    
 print("Stack:", s.stack)
 print("Top:", s.top)
-            
+s.peek()           
