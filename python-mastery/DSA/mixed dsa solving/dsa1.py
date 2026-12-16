@@ -644,7 +644,17 @@ class Stack:
         if self.top==-1:
             print("stack is empty!!")
         else:
-            print("Top element: ", self.stack[self.top])            
+            print("Top element: ", self.stack[self.top])    
+    
+    def display(self):
+         if self.top == -1:
+              print("Stack is empty!")
+         else:
+              print("Browser History (TOP to BOTTOM):")
+ 
+              for i in range(self.top, -1, -1):
+                    print(self.stack[i])
+
        
 s=Stack()
 s.push("Github")
@@ -656,3 +666,4 @@ s.pop()
 print("Stack:", s.stack)
 print("Top:", s.top)
 s.peek()           
+s.display()
