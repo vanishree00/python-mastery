@@ -632,12 +632,22 @@ class Stack:
         self.stack.append(webpage)
         self.top+=1
         print(webpage, "->pushed to stack sucessfully..")
+    
+    def pop(self):
+         if self.top == -1:
+            print("Browser history is empty!")
+         else:
+            removed = self.stack.pop()
+            self.top -= 1
+            print(removed, "removed from browser history!")
+       
 s=Stack()
 s.push("Github")
 s.push("Youtube")
 s.push("Google")
 s.push("Instagram")
-s.push("WhatsApp")                     
+s.push("WhatsApp") 
+s.pop()                    
 print("Stack:", s.stack)
 print("Top:", s.top)
             
