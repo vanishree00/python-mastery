@@ -660,7 +660,9 @@ class Stack:
         else:
             print("Stack is not empty!!")
             return False
-
+    def size(self):
+        # print("The size of stack is:", len(self.stack))
+        print("The size of stack is:", self.top + 1)
     
        
 s=Stack()
@@ -677,6 +679,8 @@ s.display()
 s.isEmpty()
 s.pop()
 s.pop()
-s.pop()
-s.pop()
+# s.pop()
+# s.pop()
 s.isEmpty()
+print("Stack:", s.stack)
+s.size()
