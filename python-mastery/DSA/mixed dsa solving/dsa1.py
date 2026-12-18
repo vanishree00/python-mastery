@@ -645,7 +645,6 @@ class Stack:
             print("stack is empty!!")
         else:
             print("Top element: ", self.stack[self.top])    
-    
     def display(self):
          if self.top == -1:
               print("Stack is empty!")
@@ -654,7 +653,15 @@ class Stack:
  
               for i in range(self.top, -1, -1):
                     print(self.stack[i])
+    def isEmpty(self):
+        if self.top==-1:
+            print("stack is empty!!")
+            return True
+        else:
+            print("Stack is not empty!!")
+            return False
 
+    
        
 s=Stack()
 s.push("Github")
@@ -667,3 +674,9 @@ print("Stack:", s.stack)
 print("Top:", s.top)
 s.peek()           
 s.display()
+s.isEmpty()
+s.pop()
+s.pop()
+s.pop()
+s.pop()
+s.isEmpty()
